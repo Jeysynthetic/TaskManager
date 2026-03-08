@@ -54,6 +54,7 @@ struct ForgotPasswordView: View {
                     SuccessStateView(email: email) {
                         dismiss()
                     }
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
                 } else {
                     // Estado inicial con formulario
                     FormStateView(
@@ -61,7 +62,7 @@ struct ForgotPasswordView: View {
                         isLoading: authViewModel.isLoading,
                         errorMessage: authViewModel.errorMessage
                     ) {
-                        Task {
+                        _Concurrency.Task {
                             let success = await authViewModel.resetPassword(email: email)
                             if success {
                                 // Animación suave al transicionar al estado de éxito
@@ -71,6 +72,7 @@ struct ForgotPasswordView: View {
                             }
                         }
                     }
+                    .transition(.opacity)
                 }
                 
                 Spacer()
@@ -172,8 +174,6 @@ private struct SuccessStateView: View {
                 onBackToLogin()
             }
         }
-        // Transición de entrada animada
-        .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
 }
 

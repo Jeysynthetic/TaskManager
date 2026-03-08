@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		1204DACD2F44CBF500FC54F8 /* TaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = TaskManager.app; path = "/Users/guillermosarmiento/Documents/IOS APPS/TaskManager/build/Debug-iphoneos/TaskManager.app"; sourceTree = "<absolute>"; };
+		12F032D32F5D219600BFB00D /* TaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -63,6 +63,7 @@
 				1204DACF2F44CBF500FC54F8 /* TaskManager */,
 				12C11BC32F4E84990041F92D /* Core */,
 				12C11BC22F4E84650041F92D /* Models */,
+				12F032D32F5D219600BFB00D /* TaskManager.app */,
 			);
 			sourceTree = "<group>";
 		};
@@ -93,7 +94,7 @@
 			packageProductDependencies = (
 			);
 			productName = TaskManager;
-			productReference = 1204DACD2F44CBF500FC54F8 /* TaskManager.app */;
+			productReference = 12F032D32F5D219600BFB00D /* TaskManager.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

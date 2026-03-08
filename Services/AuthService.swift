@@ -21,8 +21,8 @@ class MockAuthService: AuthServiceProtocol {
     
     func signIn(email: String, password: String) async throws -> User {
         // Simula un delay de red
-        try await Task.sleep(nanoseconds: 1_000_000_000)
-        
+        try await _Concurrency.Task.sleep(nanoseconds: 1_000_000_000)
+
         // Simula error de credenciales incorrectas
         guard email == "test@test.com" && password == "123456" else {
             throw AuthError.invalidCredentials
@@ -38,7 +38,7 @@ class MockAuthService: AuthServiceProtocol {
     }
     
     func signUp(name: String, email: String, password: String) async throws -> User {
-        try await Task.sleep(nanoseconds: 1_000_000_000)
+        try await _Concurrency.Task.sleep(nanoseconds: 1_000_000_000)
         return User(
             id: UUID().uuidString,
             fullName: name,
@@ -49,7 +49,7 @@ class MockAuthService: AuthServiceProtocol {
     }
     
     func resetPassword(email: String) async throws {
-        try await Task.sleep(nanoseconds: 800_000_000)
+        try await _Concurrency.Task.sleep(nanoseconds: 800_000_000)
         // En Mock simplemente no hace nada, simula éxito
     }
     

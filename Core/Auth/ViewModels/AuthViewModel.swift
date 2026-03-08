@@ -25,6 +25,7 @@ class AuthViewModel: ObservableObject {
     private let authService: AuthServiceProtocol
     
     // Inyectamos el servicio — después cambias MockAuthService por FirebaseAuthService
+    @MainActor
     init(authService: AuthServiceProtocol = MockAuthService()) {
         self.authService = authService
         checkSession()

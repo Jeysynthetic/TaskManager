@@ -68,7 +68,7 @@ struct LoginView: View {
                     
                     // Sign in button
                     PrimaryButton(title: "SIGN IN", isLoading: authViewModel.isLoading) {
-                        Task {
+                        _Concurrency.Task {
                             await authViewModel.signIn(email: email, password: password)
                         }
                     }

@@ -112,15 +112,10 @@ struct RegisterView: View {
                         }
                         
                         // Texto con partes tappables para Terms y Privacy
-                        Group {
-                            Text("I agree to the ")
-                                .foregroundColor(.gray) +
-                            Text("Terms")
-                                .fontWeight(.bold)
-                                .foregroundColor(.primary) +
-                            Text(" & ")
-                                .foregroundColor(.gray) +
-                            Text("Privacy Policy")
+                        HStack(spacing: 2) {
+                            Text("I agree to the")
+                                .foregroundColor(.gray)
+                            Text("Terms & Privacy Policy")
                                 .fontWeight(.bold)
                                 .foregroundColor(.primary)
                         }
@@ -143,7 +138,7 @@ struct RegisterView: View {
                     title: "CREATE ACCOUNT",
                     isLoading: authViewModel.isLoading
                 ) {
-                    Task {
+                    _Concurrency.Task {
                         await authViewModel.signUp(
                             name: fullName,
                             email: email,
