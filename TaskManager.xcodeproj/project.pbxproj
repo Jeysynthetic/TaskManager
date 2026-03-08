@@ -7,13 +7,38 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		1204DACD2F44CBF500FC54F8 /* TaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1204DACD2F44CBF500FC54F8 /* TaskManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = TaskManager.app; path = "/Users/guillermosarmiento/Documents/IOS APPS/TaskManager/build/Debug-iphoneos/TaskManager.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		1204DACF2F44CBF500FC54F8 /* TaskManager */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = TaskManager;
+			sourceTree = "<group>";
+		};
+		12C11BC22F4E84650041F92D /* Models */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		12C11BC32F4E84990041F92D /* Core */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		12C11C152F4E99840041F92D /* Services */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Services;
+			sourceTree = "<group>";
+		};
+		12C11C1F2F4E99AF0041F92D /* Components */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Components;
+			sourceTree = "<group>";
+		};
+		12C11C2C2F4E9AAF0041F92D /* Utils */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Utils;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,17 +57,13 @@
 		1204DAC42F44CBF500FC54F8 = {
 			isa = PBXGroup;
 			children = (
+				12C11C2C2F4E9AAF0041F92D /* Utils */,
+				12C11C1F2F4E99AF0041F92D /* Components */,
+				12C11C152F4E99840041F92D /* Services */,
 				1204DACF2F44CBF500FC54F8 /* TaskManager */,
-				1204DACE2F44CBF500FC54F8 /* Products */,
+				12C11BC32F4E84990041F92D /* Core */,
+				12C11BC22F4E84650041F92D /* Models */,
 			);
-			sourceTree = "<group>";
-		};
-		1204DACE2F44CBF500FC54F8 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				1204DACD2F44CBF500FC54F8 /* TaskManager.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -62,6 +83,11 @@
 			);
 			fileSystemSynchronizedGroups = (
 				1204DACF2F44CBF500FC54F8 /* TaskManager */,
+				12C11BC22F4E84650041F92D /* Models */,
+				12C11BC32F4E84990041F92D /* Core */,
+				12C11C152F4E99840041F92D /* Services */,
+				12C11C1F2F4E99AF0041F92D /* Components */,
+				12C11C2C2F4E9AAF0041F92D /* Utils */,
 			);
 			name = TaskManager;
 			packageProductDependencies = (
@@ -95,7 +121,7 @@
 			mainGroup = 1204DAC42F44CBF500FC54F8;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 1204DACE2F44CBF500FC54F8 /* Products */;
+			productRefGroup = 1204DAC42F44CBF500FC54F8;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (

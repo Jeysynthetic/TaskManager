@@ -1,21 +1,28 @@
-//
-//  ContentView.swift
-//  TaskManager
-//
-//  Created by Guillermo Sarmiento on 17/2/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    
+    @EnvironmentObject var authViewModel: AuthViewModel
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        switch authViewModel.authState {
+        case .unauthenticated:
+            LoginView()
+            
+        case .authenticated:
+            // Placeholder — reemplazaremos cuando hagamos HomeView
+            Text("Home — Coming soon")
+                .font(.largeTitle)
+            
+        case .loading:
+            // Placeholder — reemplazaremos con SplashView real
+            ZStack {
+                Color.black.ignoresSafeArea()
+                Text("TASKS")
+                    .font(.system(size: 36, weight: .black))
+                    .foregroundColor(.white)
+            }
         }
-        .padding()
     }
 }
 

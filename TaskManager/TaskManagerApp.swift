@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct TaskManagerApp: App {
+    
+    @StateObject var authViewModel = AuthViewModel()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(authViewModel)
         }
     }
 }
