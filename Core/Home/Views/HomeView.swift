@@ -3,8 +3,8 @@ import SwiftUI
 struct HomeView: View {
     
     @StateObject private var viewModel = HomeViewModel()
-    // Cuando el usuario toca una tarea, guardamos cuál para abrir el detalle
     @State private var selectedTask: Task? = nil
+    @State private var showNewTask = false              // ← NUEVO
     
     var body: some View {
         NavigationStack {
@@ -33,16 +33,19 @@ struct HomeView: View {
                 
                 // MARK: Botón Add Task fijo al fondo
                 AddTaskButton {
-                    // Aquí abriremos el sheet de nueva tarea más adelante
+                    showNewTask = true                  // ← CONECTADO
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 16)
                 
             }
-            // Navegación al detalle cuando se selecciona una tarea
             .navigationDestination(item: $selectedTask) { task in
-                // TaskDetailView(task: task) — lo construimos en el siguiente módulo
                 TaskDetailView(task: task)
+            }
+            .sheet(isPresented: $showNewTask) {         // ← NUEVO
+                NewTaskView { newTask in
+                    viewModel.addTask(newTask)
+                }
             }
             .navigationBarHidden(true)
         }
@@ -68,7 +71,6 @@ private struct HeaderView: View {
             
             Spacer()
             
-            // Campana de notificaciones
             Button {
                 // NotificationsView — lo construimos después
             } label: {
@@ -112,7 +114,6 @@ private struct WeekStripView: View {
     }
 }
 
-// Celda individual de un día en el strip
 private struct DayCell: View {
     let dayLetter: String
     let dayNumber: String
@@ -124,7 +125,6 @@ private struct DayCell: View {
     var body: some View {
         Button(action: onTap) {
             VStack(spacing: 4) {
-                // Número del día dentro del cuadrado
                 ZStack {
                     RoundedRectangle(cornerRadius: 8)
                         .fill(isSelected ? Color.black : Color.clear)
@@ -135,12 +135,10 @@ private struct DayCell: View {
                         .foregroundColor(isSelected ? .white : .primary)
                 }
                 
-                // Letra del día
                 Text(dayLetter)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(isSelected ? .primary : .secondary)
                 
-                // Punto indicador de que ese día tiene tareas
                 Circle()
                     .fill(hasTasks ? Color.black : Color.clear)
                     .frame(width: 4, height: 4)
@@ -159,7 +157,6 @@ private struct TasksSectionView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             
-            // Header de la sección con contador
             HStack {
                 Text(viewModel.sectionTitle)
                     .font(.system(size: 22, weight: .black))
@@ -174,7 +171,6 @@ private struct TasksSectionView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
             
-            // Lista de tareas
             if viewModel.isLoading {
                 LoadingTasksView()
             } else if viewModel.tasksForSelectedDate.isEmpty {
@@ -191,15 +187,14 @@ private struct TasksSectionView: View {
                                 }
                             )
                             .padding(.horizontal, 20)
-                            .contentShape(Rectangle()) // Toda la fila es tappable
+                            .contentShape(Rectangle())
                             .onTapGesture {
                                 selectedTask = task
                             }
                             
-                            // Separador entre filas (excepto el último)
                             if task.id != viewModel.tasksForSelectedDate.last?.id {
                                 Divider()
-                                    .padding(.leading, 70) // Alineado con el texto, no el ícono
+                                    .padding(.leading, 70)
                             }
                         }
                     }
@@ -208,8 +203,6 @@ private struct TasksSectionView: View {
         }
     }
     
-    // Resuelve las iniciales de los colaboradores a partir de sus IDs
-    // Por ahora usa datos mock — después consultará un UserService
     private func resolveInitials(for task: Task) -> [String] {
         let mockInitials: [String: String] = [
             "user_1": "JD",
@@ -264,7 +257,7 @@ private struct LoadingTasksView: View {
                     Spacer()
                 }
                 .padding(.horizontal, 20)
-                .redacted(reason: .placeholder) // Efecto shimmer nativo de SwiftUI
+                .redacted(reason: .placeholder)
             }
         }
         .padding(.top, 8)
@@ -296,41 +289,36 @@ private struct AddTaskButton: View {
 
 // MARK: - Tab Bar
 
-// La Tab Bar principal que contiene Home, Calendar, Timer y Profile
 struct MainTabView: View {
     @State private var selectedTab = 0
     
     var body: some View {
         TabView(selection: $selectedTab) {
             HomeView()
-                .tabItem {
-                    Label("Home", systemImage: "house")
-                }
+                .tabItem { Label("Home", systemImage: "house") }
                 .tag(0)
             
-            // Placeholder hasta construir cada módulo
-            Text("Calendar")
-                .tabItem {
-                    Label("Calendar", systemImage: "calendar")
-                }
+            CalendarView()
+                .tabItem { Label("Calendar", systemImage: "calendar") }
                 .tag(1)
             
-            Text("Timer")
-                .tabItem {
-                    Label("Timer", systemImage: "timer")
-                }
+            FocusTimerView()
+                .tabItem { Label("Timer", systemImage: "timer") }
                 .tag(2)
             
-            Text("Profile")
-                .tabItem {
-                    Label("Profile", systemImage: "person")
-                }
+            TeamView()
+                .tabItem { Label("Team", systemImage: "person.2") }
                 .tag(3)
+            
+            ProfileView()
+                .tabItem { Label("Profile", systemImage: "person") }
+                .tag(4)
         }
-        .accentColor(.black) // Color del tab seleccionado
+        .accentColor(.black)
     }
 }
-
+ 
+ 
 
 #Preview {
     ContentView()

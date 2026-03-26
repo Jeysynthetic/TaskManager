@@ -132,3 +132,12 @@ class HomeViewModel: ObservableObject {
         return formatter.string(from: selectedDate)
     }
 }
+
+extension HomeViewModel {
+    func addTask(_ task: Task) {
+        // Inserta la nueva tarea y selecciona su fecha automáticamente
+        tasks.append(task)
+        selectedDate = task.date
+        // Aquí después: TaskService.createTask(task)
+    }
+}

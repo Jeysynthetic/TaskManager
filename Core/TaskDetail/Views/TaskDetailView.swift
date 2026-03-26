@@ -76,9 +76,7 @@ struct TaskDetailView: View {
         }
         .navigationBarHidden(true)
         .sheet(isPresented: $showChat) {
-            // ChatView(task: viewModel.task) — lo construimos en el módulo de Chat
-            Text("Chat — Coming soon")
-                .presentationDetents([.large])
+            ChatView(task: viewModel.task)
         }
         .confirmationDialog(
             "Delete this task?",
